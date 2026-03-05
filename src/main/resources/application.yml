@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:adsdb}
+    username: ${POSTGRES_USER:ads}
+    password: ${POSTGRES_PASSWORD:ads}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: filesystem:infrastructure/migrations
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  model: ${OLLAMA_MODEL:llama3.2}
+  embedding-model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+
+agent:
+  rate-limit-per-minute: ${AGENT_RATE_LIMIT_PER_MINUTE:30}
+
+outbox:
+  poller:
+    delay-ms: ${OUTBOX_POLLER_DELAY_MS:5000}
+
+logging:
+  level:
+    com.adsagent: INFO
